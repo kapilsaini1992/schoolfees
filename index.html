@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kids English Speaking App</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#fff7d6,#d9f7ff);color:#222}
+.wrap{max-width:520px;margin:auto;padding:16px}.card{background:#fff;border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 6px 20px #0002;text-align:center}
+h1{font-size:21px;color:#6a1b9a;margin:6px}h2{color:#1565c0}.addr{font-size:13px;color:#555}
+input,select{width:100%;padding:14px;margin:7px 0;border:2px solid #ddd;border-radius:14px;font-size:17px}
+button{width:100%;padding:15px;margin:7px 0;border:0;border-radius:16px;font-size:18px;font-weight:bold;background:#ff9800;color:#fff;cursor:pointer}
+.blue{background:#2196f3}.green{background:#4caf50}.purple{background:#9c27b0}.grey{background:#607d8b}
+.big{font-size:42px}.word{font-size:34px;font-weight:bold;color:#d84315}.mean{font-size:19px;color:#444}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opt{background:#e3f2fd;color:#111}
+.hidden{display:none}table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #eee;text-align:left}
+</style></head><body><div class="wrap">
+<div class="card"><div class="big">🎓🗣️</div><h1>SHREE AGARWAL SAMAJ PRABHATIDEVI PRASADILAL PUBLIC SCHOOL</h1>
+<div class="addr">KHODA GANESH JI ROAD, MADANGANJ KISHANGARH</div><h2>Kids English Speaking App</h2>
+<div>Nursery to Class 10</div></div>
+
+<div id="loginBox" class="card">
+<h2>🧒 Bachcha Login</h2>
+<input id="name" placeholder="Bachche ka naam">
+<input id="mobile" type="tel" maxlength="10" placeholder="10-digit mobile number">
+<select id="cls"><option>Nursery</option><option>KG</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select>
+<select id="avatar"><option>🦁</option><option>🐰</option><option>🐼</option><option>🦋</option><option>🚀</option><option>🌈</option></select>
+<button onclick="studentLogin()">Bachcha Login 🚀</button>
+<hr><h2>👩‍🏫 Teacher Login</h2>
+<input id="tid" placeholder="Teacher ID"><input id="tpass" type="password" placeholder="Password">
+<button class="purple" onclick="teacherLogin()">Teacher Login</button>
+<p id="msg" style="color:red;font-weight:bold"></p></div>
+
+<div id="dash" class="hidden">
+<div class="card"><div class="big" id="ava"></div><h2 id="hello"></h2><div id="info"></div>
+<div class="grid"><button class="blue" onclick="show('talk')">🎤 Speaking</button>
+<button class="green" onclick="startGame()">🎮 Game</button>
+<button class="purple" onclick="showRank()">🏆 Rank</button>
+<button class="grey" onclick="showAnalysis()">📊 Analysis</button></div>
+<button class="blue" onclick="openBook()">📖 AIRA Book (Nursery + LKG)</button><button class="purple" onclick="openRoadmap()">🗓️ Day 1 to Day 90 Roadmap</button><button class="green" onclick="openSyllabus()">📚 Beginner to Perfect Syllabus</button><button class="blue" onclick="startLevel('School Sentences')">🏫 School Sentences</button><button onclick="logout()">Logout</button></div>
+
+<div id="talk" class="card hidden"><h2>🎤 Suno aur Bolo</h2><div class="word" id="q"></div><div class="mean" id="qm"></div>
+<button class="blue" onclick="speak(current.en)">🔊 Suno</button>
+<button class="green" onclick="listen()">🎤 Mic Dabakar Bolo</button>
+<button onclick="nextQ()">Next ➡️</button><p id="result"></p></div>
+
+<div id="game" class="card hidden"><h2>🎮 Listen & Tap Game</h2><p>Suno aur sahi jawab chuno</p>
+<button class="blue" onclick="speak(gameQ.en)">🔊 Suno</button><div class="grid" id="opts"></div><p id="gres"></p></div>
+
+<div id="syllabus" class="card hidden"><h2>📚 English Speaking Syllabus</h2><div id="levels"></div></div>
+<div id="roadmap" class="card hidden"><h2>🗓️ 90 Days English Speaking Roadmap</h2><p>Beginner ➡️ Perfect | Har din: 10 Words + 10 Sentences + School Sentences</p><div id="dayGrid" class="grid"></div></div>
+<div id="dayView" class="card hidden"><h2 id="dayTitle"></h2><div id="dayBody" style="text-align:left"></div>
+<h3>🎧 Listen Practice + 🎤 Speak Practice</h3><div class="word" id="dayQ" style="font-size:24px"></div><div class="mean" id="dayQm"></div>
+<button class="blue" onclick="speak(dayCurrent.en)">🔊 Listen</button>
+<button class="green" onclick="dayListen()">🎤 Speak</button>
+<button onclick="dayNext()">Next Sentence ➡️</button><p id="dayResult"></p><p id="dayProgress"></p>
+<button class="purple" id="completeBtn" onclick="completeDay()">✅ Day Complete Karo</button>
+<button class="grey" onclick="openRoadmap()">⬅️ Roadmap</button></div>
+<div id="certificate" class="card hidden"><h2>🏆 Certificate</h2><div id="certBody"></div><button class="green" onclick="downloadCert()">⬇️ Certificate Download</button></div>
+<div id="book" class="card hidden"><h2>📖 AIRA English Speaking Book</h2><p>Nursery 20 Chapters + LKG 20 Chapters</p><div id="chapters"></div></div>
+<div id="rank" class="card hidden"><h2>🏆 Rank</h2><div id="rankList"></div></div>
+<div id="analysis" class="card hidden"><h2>📊 Meri Analysis</h2><div id="ana"></div></div>
+</div>
+
+<div id="teacher" class="card hidden"><h2>👩‍🏫 Teacher Dashboard</h2><div id="tlist"></div>
+<button onclick="logout()">Logout</button></div>
+</div>
+<script>
+const DATA={
+"Nursery":[["Apple","Seb 🍎"],["Ball","Gend ⚽"],["Cat","Billi 🐱"],["Dog","Kutta 🐶"],["Red","Laal 🔴"],["Blue","Neela 🔵"],["Mango","Aam 🥭"],["Book","Kitab 📚"]],
+"KG":[["Good morning","Suprabhat"],["Thank you","Dhanyavaad"],["My name is","Mera naam hai"],["I am happy","Main khush hoon"],["Sit down","Baith jao"],["Stand up","Khade ho jao"],["Open your book","Apni kitab kholo"],["Close your book","Apni kitab band karo"]],
+"Class 1":[["May I come in?","Kya main andar aa sakta hoon?"],["I like mango","Mujhe aam pasand hai"],["This is my book","Ye meri kitab hai"],["I am a good student","Main achha student hoon"],["Please help me","Kripya meri madad karo"],["I have done my homework","Maine homework kar liya"]],
+"Class 2":[["May I go to drink water?","Kya main paani peene ja sakta hoon?"],["I do not understand","Mujhe samajh nahi aaya"],["Please repeat it","Kripya dobara boliye"],["My school is very big","Mera school bahut bada hai"],["I come to school daily","Main roz school aata hoon"]],
+"Class 3":[["What is your school name?","Tumhare school ka naam kya hai?"],["My school name is Shree Agarwal Samaj Public School","Mere school ka naam..."],["Why were you absent yesterday?","Kal tum absent kyun the?"],["I was absent because I was ill","Main bimar tha isliye absent tha"],["Please speak slowly","Kripya dheere boliye"]],
+"Class 4":[["I want to speak English fluently","Main English achhe se bolna chahta hoon"],["We should keep our classroom clean","Humein class saaf rakhni chahiye"],["Can you explain this question again?","Kya aap ye sawal dobara samjha sakte hain?"],["I will complete my work on time","Main apna kaam samay par pura karunga"]],
+"Class 5":[["English helps us talk to people everywhere","English humein har jagah baat karne me madad karti hai"],["We must respect our teachers and parents","Humein teachers aur parents ka samman karna chahiye"],["I practise speaking English every day","Main roz English bolne ki practice karta hoon"],["Hard work is the key to success","Mehnat safalta ki kunji hai"]],
+"Class 6":[["Could you please explain this chapter once more?","Kya aap ye chapter ek baar aur samjha sakte hain?"],["I have completed my science project","Maine apna science project pura kar liya hai"],["We should save water and plant more trees","Humein paani bachana aur zyada ped lagane chahiye"],["What are your hobbies?","Tumhare shauk kya hain?"]],
+"Class 7":[["In my opinion, mobile phones should be used wisely","Meri raay me mobile ka sahi upyog hona chahiye"],["I was preparing for my examination yesterday","Main kal pariksha ki taiyari kar raha tha"],["Discipline is very important in student life","Student life me anushasan bahut zaruri hai"]],
+"Class 8":[["If we work together, we can achieve our goal","Agar hum saath kaam karein to lakshya pa sakte hain"],["I would like to participate in the debate competition","Main vaad-vivaad pratiyogita me bhag lena chahta hoon"],["Reading improves our vocabulary and confidence","Padhne se shabdawali aur aatmavishwas badhta hai"]],
+"Class 9":[["Education is the most powerful weapon to change the world","Shiksha duniya badalne ka sabse shaktishali hathiyar hai"],["I have been learning English since my childhood","Main bachpan se English seekh raha hoon"],["We must protect our environment for future generations","Humein aane wali peedhiyon ke liye paryavaran bachana chahiye"]],
+"Class 10":[["I am confident that I will do well in my board examination","Mujhe vishwas hai main board pariksha me achha karunga"],["Success comes to those who never give up","Safalta unhe milti hai jo haar nahi maante"],["Time management is essential for board students","Board students ke liye samay ka sahi upyog zaruri hai"]]};
+let db=JSON.parse(localStorage.getItem("kidsEnglishDB")||"{}"), me=null,current=null,gameQ=null,qi=0;
+function save(){localStorage.setItem("kidsEnglishDB",JSON.stringify(db))}
+function studentLogin(){let n=nameEl().value.trim(),m=document.getElementById("mobile").value.trim(),c=document.getElementById("cls").value,a=document.getElementById("avatar").value;
+if(!/^[0-9]{10}$/.test(m)){msg("Sahi 10-digit mobile number daalo");return}
+if(!db[m]){if(!n){msg("Pehli baar naam bhi daalo");return}db[m]={name:n,mobile:m,cls:c,avatar:a,points:0,correct:0,total:0,completedDays:[],stars:0}}
+me=db[m];save();openDash()}
+function nameEl(){return document.getElementById("name")}
+function msg(t){document.getElementById("msg").textContent=t}
+function teacherLogin(){if(document.getElementById("tid").value==="7340010601"&&document.getElementById("tpass").value==="SASPDPL1"){
+document.getElementById("loginBox").classList.add("hidden");document.getElementById("teacher").classList.remove("hidden");
+let rows=Object.values(db).sort((a,b)=>b.points-a.points).map((s,i)=>`<tr><td>${i+1}</td><td>${s.avatar} ${s.name}</td><td>${s.cls}</td><td>${s.mobile}</td><td>${s.points}</td><td>${(s.completedDays||[]).length}/90 din ⭐${s.stars||0}</td><td>${s.total?Math.round(s.correct*100/s.total):0}%</td></tr>`).join("");
+document.getElementById("tlist").innerHTML=rows?`<table><tr><th>Rank</th><th>Name</th><th>Class</th><th>Mobile</th><th>Points</th><th>90 Days Progress</th><th>Accuracy</th></tr>${rows}</table>`:"Abhi koi student login nahi hua hai."}
+else msg("Teacher ID ya password galat hai")}
+function openDash(){document.getElementById("loginBox").classList.add("hidden");document.getElementById("dash").classList.remove("hidden");
+document.getElementById("ava").textContent=me.avatar;document.getElementById("hello").textContent="Hello, "+me.name+" 👋";
+document.getElementById("info").textContent=me.cls+" | Mobile: "+me.mobile+" | ⭐ Points: "+me.points;nextQ()}
+function items(){return DATA[me.cls]}
+function nextQ(){let it=items();let x=it[qi++%it.length];current={en:x[0],hi:x[1]};
+document.getElementById("q").textContent=current.en;document.getElementById("qm").textContent=current.hi;document.getElementById("result").textContent=""}
+function show(id){["talk","game","rank","analysis","syllabus","book","roadmap","dayView","certificate"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
+function speak(t){let u=new SpeechSynthesisUtterance(t);u.lang="en-IN";u.rate=.85;speechSynthesis.speak(u)}
+function clean(s){return s.toLowerCase().replace(/[^a-z ]/g,"").trim()}
+function listen(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!R){document.getElementById("result").textContent="Is browser me mic nahi chalega, Chrome use karo.";return}
+let r=new R();r.lang="en-IN";r.onresult=e=>{let said=e.results[0][0].transcript;me.total++;
+if(clean(said)===clean(current.en)||clean(current.en).includes(clean(said))&&clean(said).length>2){me.correct++;me.points+=10;document.getElementById("result").textContent="🎉 Bahut badhiya! +10 points. Tumne bola: "+said}
+else document.getElementById("result").textContent="Phir try karo. Tumne bola: "+said;save();openInfo()};r.start()}
+function openInfo(){document.getElementById("info").textContent=me.cls+" | Mobile: "+me.mobile+" | ⭐ Points: "+me.points}
+function startGame(){show("game");let it=[...items()].sort(()=>Math.random()-.5);gameQ={en:it[0][0]};
+document.getElementById("opts").innerHTML=it.slice(0,4).sort(()=>Math.random()-.5).map(x=>`<button class="opt" onclick="answerGame('${x[0].replace(/'/g,"")}')">${x[0]}</button>`).join("");
+document.getElementById("gres").textContent="";speak(gameQ.en)}
+function answerGame(x){me.total++;if(x===gameQ.en){me.correct++;me.points+=10;document.getElementById("gres").textContent="🎉 Sahi jawab! +10 points"}
+else document.getElementById("gres").textContent="Galat, sahi jawab tha: "+gameQ.en;save();openInfo();setTimeout(startGame,1600)}
+function showRank(){show("rank");let rows=Object.values(db).filter(s=>s.cls===me.cls).sort((a,b)=>b.points-a.points)
+.map((s,i)=>`<tr><td>${i+1}</td><td>${s.avatar} ${s.name}</td><td>${s.points} ⭐</td></tr>`).join("");
+document.getElementById("rankList").innerHTML=`<p>${me.cls} ki rank</p><table>${rows}</table>`}
+function showAnalysis(){show("analysis");document.getElementById("ana").innerHTML=
+`<p>⭐ Total Points: <b>${me.points}</b></p><p>✅ Sahi Jawab: <b>${me.correct}</b></p><p>📝 Total Try: <b>${me.total}</b></p><p>🎯 Accuracy: <b>${me.total?Math.round(me.correct*100/me.total):0}%</b></p>`}
+
+const SYLLABUS={
+"Level 1 Beginner":[["Hello, how are you?","Namaste, tum kaise ho?"],["I am fine, thank you","Main theek hoon, dhanyavaad"],["What is your name?","Tumhara naam kya hai?"],["My name is Rahul","Mera naam Rahul hai"],["Where do you live?","Tum kahan rehte ho?"],["I live in Kishangarh","Main Kishangarh me rehta hoon"]],
+"Level 2 Basic":[["I get up early in the morning","Main subah jaldi uthta hoon"],["I brush my teeth and take a bath","Main brush karke nahata hoon"],["I go to school by bus","Main bus se school jata hoon"],["I like English very much","Mujhe English bahut pasand hai"],["Can you help me please?","Kya tum meri madad kar sakte ho?"]],
+"Level 3 Elementary":[["Yesterday I went to the market with my mother","Kal main maa ke saath bazaar gaya"],["I am learning English speaking","Main English bolna seekh raha hoon"],["We should speak politely with everyone","Humein sabse vinamrata se bolna chahiye"],["What did you do yesterday?","Tumne kal kya kiya?"]],
+"Level 4 Intermediate":[["In my opinion, practice makes a person perfect","Meri raay me abhyas se hi perfection aata hai"],["I have been studying in this school for five years","Main paanch saal se is school me padh raha hoon"],["If you work hard, you will succeed","Agar mehnat karoge to safal hoge"],["Could you tell me the way to the library?","Kya aap library ka rasta bata sakte hain?"]],
+"Level 5 Advanced":[["Communication skills are essential for a bright future","Ujjwal bhavishya ke liye communication skills zaruri hain"],["I would like to express my views on this topic","Main is vishay par apne vichar rakhna chahta hoon"],["Despite difficulties, we should never lose hope","Mushkilon ke bawjud ummeed nahi chhodni chahiye"]],
+"Level 6 Perfect":[["Fluency comes from consistent practice and confidence","Dharwata lagatar abhyas aur aatmavishwas se aati hai"],["Let us work together to build a better future for our school","Aao milkar school ke behtar bhavishya ke liye kaam karein"],["I am determined to achieve my goals through hard work and discipline","Main mehnat aur anushasan se apne lakshya pane ke liye dridh hoon"]],
+"School Sentences":[["May I come in, sir?","Sir, kya main andar aa sakta hoon?"],["May I go out, madam?","Madam, kya main bahar ja sakta hoon?"],["May I drink water?","Kya main paani pee sakta hoon?"],["I have completed my homework","Maine homework pura kar liya hai"],["I forgot my notebook at home","Main notebook ghar bhool gaya"],["Please explain this question again","Kripya ye sawal dobara samjhaiye"],["I do not understand this chapter","Mujhe ye chapter samajh nahi aaya"],["Please speak a little slowly","Kripya thoda dheere boliye"],["May I sit here?","Kya main yahan baith sakta hoon?"],["I was absent yesterday because I was ill","Main kal bimar tha isliye absent tha"],["Please give me one more chance","Kripya mujhe ek mauka aur dijiye"],["Thank you for your guidance","Aapke margdarshan ke liye dhanyavaad"]]};
+let levelItems=null;
+function openSyllabus(){show("syllabus");document.getElementById("levels").innerHTML=Object.keys(SYLLABUS).map(k=>`<button class="blue" onclick="startLevel('${k}')">${k} (${SYLLABUS[k].length} sentences)</button>`).join("")}
+function startLevel(k){levelItems=SYLLABUS[k];qi=0;show("talk");nextQ();speak(current.en)}
+const oldItems=items;items=function(){return levelItems||DATA[me.cls]};
+
+
+const TOPICS=["Greetings","My Self","My Family","My School","Colours","Numbers","Animals","Fruits","Vegetables","Body Parts","Daily Routine","Classroom","Friends","Home","Food","Clothes","Weather","Time","Days and Months","Good Habits","My Teacher","My Village","Transport","Games","Health","Nature","Water","Trees","Festivals","Helping Others","Past Tense","Future Plans","Questions","Requests","Permission","Apology","Thanks","Opinion","Comparison","Story Telling","My Hobby","Sports","Music","Books","Library","Computer","Mobile","Internet","Environment","Cleanliness","Safety","Discipline","Honesty","Kindness","Courage","Success","Exam Preparation","Debate","Speech","Interview","Career","Leadership","Teamwork","Problem Solving","Travel","Market","Hospital","Bank","Post Office","Railway Station","English Grammar","Vocabulary Power","Idioms","Proverbs","News","Science","Technology","Space","India","Our Culture","Constitution","Rights and Duties","Motivation","Confidence","Public Speaking","Presentation","Group Discussion","Board Exam","Revision","Final Fluency","Perfect Speaking"];
+const WORDS=[["Happy","Khush"],["Brave","Bahadur"],["Honest","Imandaar"],["Kind","Dayalu"],["Smart","Samajhdar"],["Quick","Tez"],["Clean","Saaf"],["Strong","Mazboot"],["Beautiful","Sundar"],["Important","Zaruri"],["Practice","Abhyas"],["Success","Safalta"],["Confidence","Aatmavishwas"],["Discipline","Anushasan"],["Respect","Samman"],["Knowledge","Gyaan"],["Courage","Himmat"],["Patient","Dhairya"],["Careful","Savdhan"],["Polite","Vinamr"],["Useful","Upyogi"],["Healthy","Swasth"],["Natural","Prakritik"],["Special","Khaas"],["Regular","Niyamit"],["Active","Sakriya"],["Creative","Rachnatmak"],["Curious","Jigyasu"],["Helpful","Madadgar"],["Friendly","Dostana"],["Leader","Neta"],["Future","Bhavishya"],["Goal","Lakshya"],["Dream","Sapna"],["Effort","Prayas"],["Result","Parinaam"],["Improve","Sudharna"],["Achieve","Haasil karna"],["Believe","Vishwas"],["Decide","Faisla"],["Explain","Samjhana"],["Discuss","Charcha"],["Present","Prastut"],["Prepare","Taiyar"],["Complete","Pura"],["Perfect","Uttam"],["Fluent","Dharwata"],["Excellent","Bahut badhiya"],["Wonderful","Shandar"],["Amazing","Kamaal"]];
+const SCHOOL=["May I come in, sir?","May I go out, madam?","May I drink water?","I have completed my homework.","I forgot my notebook at home.","Please explain this question again.","I do not understand this chapter.","Please speak a little slowly.","I was absent yesterday because I was ill.","Thank you for your guidance.","May I sit here?","Please give me one more chance."];
+let curDay=1,dayItems=[],dayIdx=0,dayCurrent={en:"",hi:""},dayTried=0,dayCorrect=0;
+function phase(d){return d<=15?"Beginner":d<=30?"Basic":d<=45?"Elementary":d<=60?"Intermediate":d<=75?"Advanced":"Perfect"}
+function dayData(d){let words=[];for(let i=0;i<10;i++)words.push(WORDS[(d*7+i*3)%WORDS.length]);
+let t=TOPICS[d-1];let sents=[`Today we will learn about ${t}.`,`I want to speak English confidently.`,`Practice makes me better every day.`,`I learn ten new words daily.`,`English is useful in my school life.`,`I can speak in full sentences.`,`My teacher helps me improve my speaking.`,`I will not be afraid of making mistakes.`,`Speaking daily builds my confidence.`,`I am moving from beginner to perfect level.`];
+if(d>45)sents=sents.map((x,i)=>i%2?x.replace("I ","In my opinion, I "):x);
+let school=[SCHOOL[d%12],SCHOOL[(d+3)%12],SCHOOL[(d+6)%12],SCHOOL[(d+9)%12]];
+return{topic:t,words,sents,school}}
+function ensureDays(){if(!me.completedDays)me.completedDays=[];if(!me.stars)me.stars=0}
+function openRoadmap(){ensureDays();show("roadmap");let done=me.completedDays.length;
+document.getElementById("dayGrid").innerHTML=Array.from({length:90},(_,i)=>{let d=i+1;let locked=d>done+1;let fin=me.completedDays.includes(d);
+return `<button class="${fin?"green":locked?"grey":"blue"}" ${locked?"disabled":""} onclick="openDay(${d})">${fin?"✅":locked?"🔒":"▶️"} Day ${d}<br><small>${phase(d)}</small></button>`}).join("")+
+(done>=90?`<button class="purple" onclick="showCert()">🏆 Certificate Dekho</button>`:"")}
+function openDay(d){curDay=d;let x=dayData(d);dayItems=[...x.sents.map(en=>({en,hi:x.topic})),...x.school.map(en=>({en,hi:"School Sentence"}))];
+dayIdx=0;dayTried=0;dayCorrect=0;show("dayView");
+document.getElementById("dayTitle").textContent=`Day ${d} - ${x.topic} (${phase(d)})`;
+document.getElementById("dayBody").innerHTML=`<h3>📖 10 New Words</h3>`+x.words.map((w,i)=>`<p>${i+1}. <b>${w[0]}</b> - ${w[1]} <button style="width:auto;padding:6px 12px" onclick="speak('${w[0]}')">🔊</button></p>`).join("")+
+`<h3>💬 10 Sentences</h3>`+x.sents.map((t,i)=>`<p>${i+1}. ${t}</p>`).join("")+
+`<h3>🏫 School Sentences</h3>`+x.school.map(t=>`<p>• ${t}</p>`).join("");
+dayNext(true)}
+function dayNext(first){if(!first)dayIdx++;if(dayIdx>=dayItems.length)dayIdx=0;dayCurrent=dayItems[dayIdx];
+document.getElementById("dayQ").textContent=dayCurrent.en;document.getElementById("dayQm").textContent=dayCurrent.hi;
+document.getElementById("dayProgress").textContent=`Practice: ${dayTried}/10 sentences | Sahi: ${dayCorrect}`;document.getElementById("dayResult").textContent=""}
+function dayListen(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert("Chrome browser use karo");return}
+let r=new R();r.lang="en-IN";r.onresult=e=>{let said=e.results[0][0].transcript;dayTried++;me.total++;
+let ok=clean(said)===clean(dayCurrent.en)||clean(dayCurrent.en).includes(clean(said))&&clean(said).length>3;
+if(ok){dayCorrect++;me.correct++;me.points+=5;document.getElementById("dayResult").textContent="🎉 Sahi! +5 points"}else document.getElementById("dayResult").textContent="Try again. Tumne bola: "+said;
+save();openInfo();document.getElementById("dayProgress").textContent=`Practice: ${dayTried}/10 sentences | Sahi: ${dayCorrect}`};r.start()}
+function completeDay(){ensureDays();if(dayTried<10){alert("Pehle kam se kam 10 sentences ki Speak practice karo. Abhi "+dayTried+"/10 hue hain.");return}
+if(!me.completedDays.includes(curDay)){me.completedDays.push(curDay);let st=dayCorrect>=8?3:dayCorrect>=5?2:1;me.stars+=st;me.points+=100;
+alert(`🎉 Day ${curDay} Complete! +100 points, ${st} stars ⭐ Next Day unlock ho gaya.`)}
+save();openInfo();if(me.completedDays.length>=90)showCert();else openRoadmap()}
+function showCert(){show("certificate");document.getElementById("certBody").innerHTML=
+`<div style="border:6px double #ff9800;border-radius:18px;padding:24px"><div class="big">🏆</div><h2>Certificate of Achievement</h2>
+<p>SHREE AGARWAL SAMAJ PRABHATIDEVI PRASADILAL PUBLIC SCHOOL</p><p>KHODA GANESH JI ROAD, MADANGANJ KISHANGARH</p>
+<p>This certificate is proudly presented to</p><h2>${me.name}</h2><p>${me.cls} | Mobile: ${me.mobile}</p>
+<p>for successfully completing <b>90 Days English Speaking Syllabus</b><br>Beginner to Perfect Level</p>
+<p>⭐ Stars: ${me.stars||0} | Points: ${me.points}</p><p>Date: ${new Date().toLocaleDateString("en-IN")}</p></div>`}
+function downloadCert(){let c=document.createElement("canvas");c.width=1200;c.height=800;let x=c.getContext("2d");
+x.fillStyle="#fff8e1";x.fillRect(0,0,1200,800);x.strokeStyle="#ff9800";x.lineWidth=14;x.strokeRect(30,30,1140,740);
+x.fillStyle="#6a1b9a";x.textAlign="center";x.font="bold 52px Arial";x.fillText("Certificate of Achievement",600,140);
+x.fillStyle="#222";x.font="28px Arial";x.fillText("SHREE AGARWAL SAMAJ PRABHATIDEVI PRASADILAL PUBLIC SCHOOL",600,210);
+x.font="24px Arial";x.fillText("This certificate is proudly presented to",600,300);
+x.font="bold 64px Arial";x.fillStyle="#d84315";x.fillText(me.name,600,390);
+x.fillStyle="#222";x.font="30px Arial";x.fillText(me.cls+" | 90 Days English Speaking Syllabus",600,470);
+x.fillText("Beginner to Perfect Level Completed",600,530);x.fillText("Stars: "+(me.stars||0)+" | Points: "+me.points,600,600);
+x.font="24px Arial";x.fillText("Date: "+new Date().toLocaleDateString("en-IN"),600,680);
+let a=document.createElement("a");a.download="English-Certificate-"+me.name+".png";a.href=c.toDataURL();a.click()}
+const ROADMAP90=true;
+
+
+const AIRA_BOOK=[{"label": "Nursery", "num": 1, "title": "My Self", "vocab": ["Boy", "Girl", "Happy", "Hello", "Name"], "grammar": "Use of “I am” and “My name is”"}, {"label": "Nursery", "num": 2, "title": "My Family", "vocab": ["Father", "Mother", "Brother", "Sister", "Family"], "grammar": "Use of “This is my”"}, {"label": "Nursery", "num": 3, "title": "Gree�ngs & Magic Words", "vocab": ["Hello", "Good Morning", "Thank You", "Please", "Sorry"], "grammar": ""}, {"label": "Nursery", "num": 4, "title": "Colours Around Me", "vocab": ["Red", "Blue", "Yellow", "Green", "Colours"], "grammar": "Use of “This is”"}, {"label": "Nursery", "num": 5, "title": "Fruits", "vocab": ["Apple", "Banana", "Mango", "Orange", "Grapes"], "grammar": "Use of “This is” and “I like”"}, {"label": "Nursery", "num": 6, "title": "Vegetables", "vocab": ["Carrot", "Tomato", "Potato", "Onion", "Peas"], "grammar": "Use of “This is” and “I eat”"}, {"label": "Nursery", "num": 7, "title": "Animals", "vocab": ["Dog", "Cat", "Elephant", "Lion", "Rabbit"], "grammar": "Use of “This is” and “I like”"}, {"label": "Nursery", "num": 8, "title": "Birds", "vocab": ["Bird", "Parrot", "Pigeon", "Peacock", "Chick"], "grammar": "Use of “This is” and “Birds can fly”"}, {"label": "Nursery", "num": 9, "title": "My Body", "vocab": ["Eyes", "Ears", "Nose", "Mouth", "Hands"], "grammar": "Use of “This is my” and “These are my”"}, {"label": "Nursery", "num": 10, "title": "Good Habits", "vocab": ["Brush", "Bath", "Wash", "Thank You", "Happy"], "grammar": "Use of “I”"}, {"label": "Nursery", "num": 11, "title": "My Toys", "vocab": ["Teddy Bear", "Car", "Ball", "Toy", "Kite"], "grammar": "Use of “This is my” and “I like”"}, {"label": "Nursery", "num": 12, "title": "At Home", "vocab": ["Home", "Door", "Window", "Bed", "Chair"], "grammar": "Use of “This is” and “This is my”"}, {"label": "Nursery", "num": 13, "title": "In My Classroom", "vocab": ["Book", "Pencil", "Chair", "Bag", "Crayon"], "grammar": "Use of “This is my”"}, {"label": "Nursery", "num": 14, "title": "Food I Eat", "vocab": ["Apple", "Banana", "Milk", "Bread", "Carrot"], "grammar": "Use of “This is”, “I eat” and “I drink”"}, {"label": "Nursery", "num": 15, "title": "Clothes We Wear", "vocab": ["Shirt", "Pants", "Dress", "Cap", "Shoes"], "grammar": "Use of “This is my” and “These are my”"}, {"label": "Nursery", "num": 16, "title": "Weather", "vocab": ["Sunny", "Cloudy", "Rainy", "Rainbow", "Snowy"], "grammar": "Use of “It is”"}, {"label": "Nursery", "num": 17, "title": "Day and Night", "vocab": ["Day", "Night", "Sun", "Star", "Moon", "Rain"], "grammar": "Use of “It is” and “I see”"}, {"label": "Nursery", "num": 18, "title": "Numbers 1–20", "vocab": [], "grammar": "“I can count numbers”"}, {"label": "Nursery", "num": 19, "title": "Shapes & Opposites", "vocab": ["Circle", "Square", "Triangle", "Up", "Down"], "grammar": "Use of “This is”"}, {"label": "Nursery", "num": 20, "title": "Feelings & Let's Speak English", "vocab": ["Happy", "Sad", "Excited", "Sleepy", "Good"], "grammar": "Use of “I am” and “I feel”"}, {"label": "LKG", "num": 1, "title": "Hello Friends", "vocab": ["Hello", "Friend", "Happy"], "grammar": "Use of “I am”"}, {"label": "LKG", "num": 2, "title": "My Name", "vocab": ["Name", "I", "My", "Happy"], "grammar": "Use of “My name is”"}, {"label": "LKG", "num": 3, "title": "My Family", "vocab": ["Family", "Mother", "Father", "Brother"], "grammar": "Use of “This is”, “He is” and “She is”"}, {"label": "LKG", "num": 4, "title": "My School", "vocab": ["School", "Teacher", "Class", "Bag"], "grammar": "Use of “This is”"}, {"label": "LKG", "num": 5, "title": "My Teacher", "vocab": ["Teacher", "Class", "Book", "School"], "grammar": "Use of “She is”"}, {"label": "LKG", "num": 6, "title": "My Best Friend", "vocab": ["Friend", "Best", "Play", "Smile"], "grammar": "Use of “We are”"}, {"label": "LKG", "num": 7, "title": "My Body", "vocab": ["Eyes", "Hands", "Legs", "Nose"], "grammar": "Use of “I have” and “I can”"}, {"label": "LKG", "num": 8, "title": "Colours Around Me", "vocab": ["Red", "Blue", "Green", "Yellow"], "grammar": "Use of “is”"}, {"label": "LKG", "num": 9, "title": "Fruits and Vegetables", "vocab": ["Apple", "Banana", "Carrot", "Tomato"], "grammar": "Use of “This is”"}, {"label": "LKG", "num": 10, "title": "Animals Around Us", "vocab": ["Dog", "Cat", "Cow", "Lion"], "grammar": "Use of “This is”"}, {"label": "LKG", "num": 11, "title": "Good Habits", "vocab": ["Brush", "Clean", "Thank You", "Wash"], "grammar": "Use of “I”"}, {"label": "LKG", "num": 12, "title": "Daily Rou�ne", "vocab": ["Wake Up", "School", "Sleep", "Brush"], "grammar": "Use of “I”"}, {"label": "LKG", "num": 13, "title": "My Toys", "vocab": ["Ball", "Teddy", "Doll", "Car"], "grammar": "Use of “My”"}, {"label": "LKG", "num": 14, "title": "At the Park", "vocab": ["Park", "Swing", "Slide", "Tree"], "grammar": "Use of “I play”"}, {"label": "LKG", "num": 15, "title": "Weather Time", "vocab": ["Sun", "Rain", "Cloud", "Wind"], "grammar": "Use of “It is”"}, {"label": "LKG", "num": 16, "title": "My Birthday", "vocab": ["Cake", "Gi�", "Candle", "Balloon"], "grammar": "Use of “My”"}, {"label": "LKG", "num": 17, "title": "In the Classroom", "vocab": ["Teacher", "Chair", "Book", "Board"], "grammar": "Use of “My”"}, {"label": "LKG", "num": 18, "title": "Numbers and Shapes", "vocab": ["Circle", "Square", "Triangle", "Count"], "grammar": "Use of “This is” and “I can”"}, {"label": "LKG", "num": 19, "title": "Feelings and Emo�ons", "vocab": ["Happy", "Sad", "Angry", "Smile"], "grammar": "Use of “I am” and “I feel”"}, {"label": "LKG", "num": 20, "title": "Let's Talk in English", "vocab": ["Hello", "Name", "Fine", "Thank You"], "grammar": "Use of “My name is”"}]
+function openBook(){show("book");document.getElementById("chapters").innerHTML=["Nursery","LKG"].map(l=>`<h3>${l} Chapters</h3>`+AIRA_BOOK.filter(c=>c.label===l).map(c=>`<button class="blue" onclick="openChapter('${l}',${c.num})">Chapter ${c.num} - ${c.title}<br><small>${c.vocab.join(", ")}</small></button>`).join("")).join("")}
+function openChapter(l,n){let c=AIRA_BOOK.find(x=>x.label===l&&x.num===n);let sents=c.vocab.flatMap(w=>[w,`This is ${w}.`,`I like ${w}.`]);sents.push("Hello, how are you?","I am fine, thank you.","My name is "+me.name+".","This is my school.","I can speak English.");levelItems=sents.map(en=>[en,l+" Chapter "+n+" - "+c.title]);qi=0;show("talk");nextQ();speak(current.en)}
+
+function logout(){location.reload()}
+</script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// ===== APNA FIREBASE CONFIG YAHAN DAALO =====
+const firebaseConfig={apiKey:"AIzaSyCT8Zi_COnK3HX8BKoUJDRvO83L_m5tXa0",authDomain:"kids-english-app-fb771.firebaseapp.com",projectId:"kids-english-app-fb771",storageBucket:"kids-english-app-fb771.firebasestorage.app",messagingSenderId:"786687096526",appId:"1:786687096526:web:80a92dafbbfc229eb4429f",measurementId:"G-ESGLX8KK30"};
+let cloud=null;
+try{if(!firebaseConfig.apiKey.includes("YAHAN")){firebase.initializeApp(firebaseConfig);cloud=firebase.firestore();console.log("Cloud connected")}}catch(e){console.log(e)}
+async function cloudSave(student){if(!cloud||!student)return;try{await cloud.collection("students").doc(student.mobile).set(student)}catch(e){console.log(e)}}
+async function cloudLoadAll(){if(!cloud)return;try{let snap=await cloud.collection("students").get();snap.forEach(d=>{db[d.id]=d.data()});save()}catch(e){console.log(e)}}
+const oldSave=save;save=function(){oldSave();if(me)cloudSave(me)};
+window.addEventListener("load",cloudLoadAll);
+</script></body></html>
